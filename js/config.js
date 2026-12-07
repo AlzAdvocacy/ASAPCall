@@ -58,7 +58,7 @@ export const CONFIG = {
     },
     body: [
       "I'm calling to ask {callName} to include the bipartisan Alzheimer's Screening and Prevention Act, the ASAP Act, {bill}, in the year-end package.",
-      "Simple blood tests can now detect Alzheimer's before symptoms appear, but under current law Medicare cannot cover any screening test for diseases that cause dementia. The ASAP Act would give Medicare the authority to cover FDA-approved Alzheimer's screening, just as it does for cancer.",
+      "Simple blood tests can now detect Alzheimer's before symptoms appear, but under current law Medicare cannot cover any screening test for diseases that cause dementia. The ASAP Act would give Medicare the authority to cover FDA-cleared Alzheimer's screening, just as it does for cancer.",
       '{story}',
       'Congress is deciding what goes into the year-end package now. Please include the ASAP Act. Thank you.',
     ],

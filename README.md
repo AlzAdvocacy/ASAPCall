@@ -103,7 +103,7 @@ The words live in `js/config.js` under `script`. The current version:
 >
 > Simple blood tests can now detect Alzheimer's before symptoms appear, but under
 > current law Medicare cannot cover any screening test for diseases that cause
-> dementia. The ASAP Act would give Medicare the authority to cover FDA-approved
+> dementia. The ASAP Act would give Medicare the authority to cover FDA-cleared
 > Alzheimer's screening, just as it does for cancer.
 >
 > [Optional: share in 1 sentence why this matters to you.]

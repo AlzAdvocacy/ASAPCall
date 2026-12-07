@@ -169,6 +169,8 @@ test('the script names the leader, the ask and the right bill number', () => {
   const senate = text(buildScript(byId.S000148, 'constituent', {}, CONFIG));
   assert.match(senate, /ask Leader Schumer to include .* S\. 3267, in the year-end package\./);
   assert.match(senate, /Please include the ASAP Act\. Thank you\.$/);
+  assert.match(senate, /authority to cover FDA-cleared Alzheimer's screening/);
+  assert.ok(!/FDA-approved/.test(senate), 'the script says FDA-cleared, not FDA-approved');
 });
 
 test('what the caller types fills the script, and blanks stay marked', () => {
