@@ -13,7 +13,7 @@ import {
 } from '../js/lib/lookup.js';
 import { buildScript, scriptText, fillLine } from '../js/lib/script.js';
 import { CONFIG } from '../js/config.js';
-import { daysBetween, countdown } from '../js/lib/urgency.js';
+import { daysBetween, dayName, countdown } from '../js/lib/urgency.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
@@ -190,12 +190,14 @@ test('fillLine leaves unknown slots as written', () => {
 
 // ------------------------------------------------------------ countdown
 
-test('the countdown counts whole days to the end of this Congress', () => {
-  assert.equal(CONFIG.congressEnds, '2027-01-03');
-  assert.equal(daysBetween('2026-12-07', '2027-01-03'), 27);
-  assert.deepEqual(countdown('2026-12-07', '2027-01-03'), { num: '27', label: 'days left in this Congress', line: '27 days left in this Congress.' });
-  assert.equal(countdown('2027-01-02', '2027-01-03').line, '1 day left in this Congress.');
-  assert.equal(countdown('2027-01-03', '2027-01-03').line, 'Today is the last day of this Congress.');
-  assert.equal(countdown('2027-01-04', '2027-01-03'), null);
+test('the countdown counts whole days to December 11', () => {
+  assert.equal(CONFIG.countdownTo, '2026-12-11');
+  assert.equal(dayName('2026-12-11'), 'December 11');
+  assert.equal(daysBetween('2026-12-07', '2026-12-11'), 4);
+  assert.equal(daysBetween('2026-11-30', '2027-01-03'), 34);
+  assert.deepEqual(countdown('2026-12-07', '2026-12-11'), { num: '4', label: 'days until December 11', line: '4 days until December 11.' });
+  assert.equal(countdown('2026-12-10', '2026-12-11').line, '1 day until December 11.');
+  assert.deepEqual(countdown('2026-12-11', '2026-12-11'), { num: 'Today', label: 'is December 11', line: 'Today is December 11.' });
+  assert.equal(countdown('2026-12-12', '2026-12-11'), null);
   assert.equal(countdown('2026-12-07', ''), null);
 });

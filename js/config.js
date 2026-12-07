@@ -28,10 +28,11 @@ export const CONFIG = {
   scoreboardRefresh: 15000,
 
   // ---------------------------------------------------------- the countdown
-  // The page counts down the days to the end of this Congress, in the alert bar
-  // at the top and in the hero. The 119th Congress ends January 3, 2027. Set to
-  // '' to hide the countdown. It hides itself once the day has passed.
-  congressEnds: '2027-01-03',
+  // The page counts down the days to this date, in the alert bar at the top and
+  // in the hero: "4 days until December 11." December 11 is the date the social
+  // tools' posts point to. Set to '' to hide the countdown. It hides itself once
+  // the day has passed.
+  countdownTo: '2026-12-11',
 
   // ------------------------------------------------------------- links
   // Where advocates outside the target states are sent to call their own members.
