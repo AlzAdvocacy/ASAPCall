@@ -190,14 +190,24 @@ test('fillLine leaves unknown slots as written', () => {
 
 // ------------------------------------------------------------ countdown
 
-test('the countdown counts whole days to December 11', () => {
-  assert.equal(CONFIG.countdownTo, '2026-12-11');
+test('the countdown counts whole days to the December 11 funding deadline', () => {
+  const { countdownTo: end, countdownName: name } = CONFIG;
+  assert.equal(end, '2026-12-11');
   assert.equal(dayName('2026-12-11'), 'December 11');
   assert.equal(daysBetween('2026-12-07', '2026-12-11'), 4);
   assert.equal(daysBetween('2026-11-30', '2027-01-03'), 34);
-  assert.deepEqual(countdown('2026-12-07', '2026-12-11'), { num: '4', label: 'days until December 11', line: '4 days until December 11.' });
-  assert.equal(countdown('2026-12-10', '2026-12-11').line, '1 day until December 11.');
-  assert.deepEqual(countdown('2026-12-11', '2026-12-11'), { num: 'Today', label: 'is December 11', line: 'Today is December 11.' });
-  assert.equal(countdown('2026-12-12', '2026-12-11'), null);
-  assert.equal(countdown('2026-12-07', ''), null);
+  assert.deepEqual(countdown('2026-12-07', end, name), {
+    num: '4',
+    label: 'days until the December 11 funding deadline',
+    line: '4 days until the December 11 funding deadline.',
+  });
+  assert.equal(countdown('2026-12-10', end, name).line, '1 day until the December 11 funding deadline.');
+  assert.deepEqual(countdown('2026-12-11', end, name), {
+    num: 'Today',
+    label: 'is the December 11 funding deadline',
+    line: 'Today is the December 11 funding deadline.',
+  });
+  assert.equal(countdown('2026-12-12', end, name), null);
+  assert.equal(countdown('2026-12-07', '', name), null);
+  assert.equal(countdown('2026-12-07', end).line, '4 days until December 11.');
 });

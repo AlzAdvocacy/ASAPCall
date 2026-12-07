@@ -400,7 +400,7 @@ async function refreshScoreboard() {
 // --------------------------------------------------------------------- start
 
 function fillCountdown() {
-  const left = countdown(easternDay(), CONFIG.countdownTo);
+  const left = countdown(easternDay(), CONFIG.countdownTo, CONFIG.countdownName);
   if (!left) return;
   els.alertDays.textContent = left.line;
   els.alertDays.hidden = false;

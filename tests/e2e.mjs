@@ -62,8 +62,8 @@ try {
   await page.waitForSelector('#hero-states strong');
   await shot(page, 'desktop-start');
 
-  await step('the alert bar and hero count down to December 11', async () => {
-    assert.match(await page.textContent('#alert-days'), /^\d+ days? until December 11\.$|^Today is December 11\.$/);
+  await step('the alert bar and hero count down to the December 11 funding deadline', async () => {
+    assert.match(await page.textContent('#alert-days'), /^\d+ days? until the December 11 funding deadline\.$|^Today is the December 11 funding deadline\.$/);
     assert.equal(await page.isVisible('#stat-days'), true);
     assert.equal(await page.getAttribute('#alert-cta', 'href'), '#lookup-zip');
   });

@@ -76,11 +76,15 @@ is reported, that card turns teal and stops pulsing. Visitors whose device asks
 for reduced motion see no pulsing at all.
 
 The bar and the hero count down the days to December 11, in Eastern time: "4
-days until December 11." That is the date the social tools' posts point to,
-with a December calendar that has the 11th circled. The page names the date but
-does not say what happens on it. The date is `countdownTo` in `js/config.js`.
-Change it if the date moves, or set it to `''` to hide the countdown. It hides
-itself once the date has passed.
+days until the December 11 funding deadline." December 11 is the date by which
+Congress must pass a funding bill (staff direction, December 7, 2026). It is the
+same date the social tools' posts point to, with a December calendar that has
+the 11th circled.
+
+The date is `countdownTo` in `js/config.js` and the wording is `countdownName`.
+If Congress moves the deadline, for example with a short-term extension, change
+the date and the page follows. Set `countdownTo` to `''` to hide the countdown.
+It hides itself once the date has passed.
 
 ## The Script
 
@@ -232,7 +236,7 @@ js/app.js                       page behavior, including the scoreboard
 js/counter.js                   talks to the tally
 js/lib/lookup.js                ZIP code to leaders
 js/lib/script.js                builds the script
-js/lib/urgency.js               the countdown to December 11
+js/lib/urgency.js               the countdown to the funding deadline
 data/targets.json               the 11 leaders, their roles and phone numbers
 data/zips/                      ZIP code to district
 assets/                         logos, pattern, favicon

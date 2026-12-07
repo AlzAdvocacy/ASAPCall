@@ -29,10 +29,13 @@ export const CONFIG = {
 
   // ---------------------------------------------------------- the countdown
   // The page counts down the days to this date, in the alert bar at the top and
-  // in the hero: "4 days until December 11." December 11 is the date the social
-  // tools' posts point to. Set to '' to hide the countdown. It hides itself once
-  // the day has passed.
+  // in the hero: "4 days until the December 11 funding deadline." December 11 is
+  // the date by which Congress must pass a funding bill. If Congress moves the
+  // deadline, change the date here. Set to '' to hide the countdown. It hides
+  // itself once the day has passed.
   countdownTo: '2026-12-11',
+  // What the date is. {date} is filled in from countdownTo, as "December 11".
+  countdownName: 'the {date} funding deadline',
 
   // ------------------------------------------------------------- links
   // Where advocates outside the target states are sent to call their own members.
