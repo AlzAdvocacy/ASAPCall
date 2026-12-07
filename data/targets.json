@@ -6,6 +6,7 @@
     "role: shown on the call card under the leader's name.",
     "phone and office: the Washington, D.C. office. The page builds the tap-to-call link from phone.",
     "district: House members only. An advocate whose ZIP code sits wholly inside this district is told this leader is their Member of Congress, and their script opens as a constituent.",
+    "listFirst: optional. true lists this leader above the other leaders from their state for every ZIP code in it. Without it, the advocate's own Member of Congress is listed first.",
     "asOf: the date the phone numbers and roles were last checked. Update it whenever you change them."
   ],
   "asOf": "2026-12-07",
@@ -105,7 +106,8 @@
       "role": "House Democratic Leader",
       "callName": "Leader Jeffries",
       "phone": "202-225-5936",
-      "office": "2267 Rayburn House Office Building"
+      "office": "2267 Rayburn House Office Building",
+      "listFirst": true
     },
     {
       "id": "S000148",

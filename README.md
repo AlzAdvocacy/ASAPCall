@@ -54,7 +54,9 @@ page follows.
    and the script opens "I'm a constituent from [town], [state]." Every other
    card says "Leader from your state" (or "Your ZIP code is partly in this
    district" for a split ZIP code) and the script opens "I live in [town],
-   [state]." The advocate's own member is listed first.
+   [state]." The advocate's own member is listed first, except in New York,
+   where Jeffries is always listed above Schumer (`listFirst` in
+   `data/targets.json`).
 3. **The script has highlighted brackets** for the advocate's name, their town
    and an optional sentence about why it matters, which they say in their own
    words. The leader's title and the bill number are already filled in.

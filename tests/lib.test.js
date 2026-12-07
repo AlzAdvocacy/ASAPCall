@@ -84,14 +84,21 @@ test('a ZIP code split across districts is partly in the leader\'s district', ()
   assert.equal(calls[0].relation, 'partial');
 });
 
-test('New York gets both leaders, the advocate\'s own member first', () => {
+test('New York gets both leaders, Jeffries above Schumer for every ZIP code', () => {
   const inDistrict = forZip('11224'); // NY-8
   assert.deepEqual(ids(inDistrict), ['J000294', 'S000148']);
   assert.ok(inDistrict.every((c) => c.relation === 'constituent'));
 
-  const upstate = forZip('10001'); // NY10|NY12
-  assert.deepEqual(ids(upstate), ['S000148', 'J000294']);
-  assert.deepEqual(upstate.map((c) => c.relation), ['constituent', 'resident']);
+  const manhattan = forZip('10001'); // NY10|NY12
+  assert.deepEqual(ids(manhattan), ['J000294', 'S000148']);
+  assert.deepEqual(manhattan.map((c) => c.relation), ['resident', 'constituent']);
+
+  const buffalo = forZip('14201'); // western New York
+  assert.deepEqual(ids(buffalo), ['J000294', 'S000148']);
+});
+
+test('only Jeffries is marked to be listed first', () => {
+  assert.deepEqual(targets.filter((t) => t.listFirst).map((t) => t.id), ['J000294']);
 });
 
 test('Massachusetts gets Neal and Clark, the advocate\'s own member first', () => {

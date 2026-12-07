@@ -158,16 +158,17 @@ try {
     assert.equal(await page.evaluate(() => document.getElementById('scoreboard').open), false);
   });
 
-  await step('New York shows both leaders, the advocate\'s own member first', async () => {
+  await step('New York shows both leaders, Jeffries above Schumer', async () => {
     await page.fill('#lookup-zip', '');
     await page.locator('#lookup-zip').pressSequentially('10001');
     await page.waitForFunction(() => document.querySelectorAll('.call-card').length === 2);
     const names = await page.locator('.call-card__name').allTextContents();
-    assert.deepEqual(names, ['Chuck Schumer', 'Hakeem Jeffries']);
+    assert.deepEqual(names, ['Hakeem Jeffries', 'Chuck Schumer']);
     const scripts = await page.locator('.script__body').allTextContents();
-    assert.match(scripts[0], /constituent from \[Your town\], New York/);
-    assert.match(scripts[0], /S\. 3267/);
-    assert.match(scripts[1], /I live in \[Your town\], New York/);
+    assert.match(scripts[0], /I live in \[Your town\], New York/);
+    assert.match(scripts[0], /H\.R\. 6130/);
+    assert.match(scripts[1], /constituent from \[Your town\], New York/);
+    assert.match(scripts[1], /S\. 3267/);
     assert.match(await page.textContent('#calls-title'), /Make Your 2 Calls Now/);
   });
 

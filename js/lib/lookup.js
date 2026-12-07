@@ -68,7 +68,9 @@ const ORDER = { constituent: 0, partial: 1, resident: 2 };
 
 /**
  * The leaders to call for a ZIP code's districts, each with how the advocate
- * stands with them. Their own Member of Congress comes first.
+ * stands with them. A leader marked listFirst in data/targets.json comes first
+ * (Jeffries, above Schumer). After that, the advocate's own Member of Congress
+ * comes first.
  * Returns [] when the ZIP code is not in any target state.
  */
 export function callsFor(districts, targets) {
@@ -76,7 +78,7 @@ export function callsFor(districts, targets) {
   return targets
     .filter((t) => states.includes(t.state))
     .map((t, i) => ({ target: t, relation: relationTo(t, districts), i }))
-    .sort((a, b) => ORDER[a.relation] - ORDER[b.relation] || a.i - b.i)
+    .sort((a, b) => (b.target.listFirst === true) - (a.target.listFirst === true) || ORDER[a.relation] - ORDER[b.relation] || a.i - b.i)
     .map(({ target, relation }) => ({ target, relation }));
 }
 
