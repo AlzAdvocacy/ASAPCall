@@ -6,7 +6,8 @@ import {
   stateName, stateTitle, formatPhone, telLink, districtName, STATE_NAMES,
 } from './lib/lookup.js';
 import { buildScript, scriptText } from './lib/script.js';
-import { loadTally, reportCall, alreadyReported, counterMode } from './counter.js';
+import { countdown } from './lib/urgency.js';
+import { loadTally, reportCall, alreadyReported, counterMode, easternDay } from './counter.js';
 
 const ZIP_KEY = 'asapCall.zip';
 const $ = (id) => document.getElementById(id);
@@ -14,6 +15,11 @@ const $ = (id) => document.getElementById(id);
 const els = {
   logo: $('aim-logo'),
   heroStates: $('hero-states'),
+  alertDays: $('alert-days'),
+  alertCta: $('alert-cta'),
+  statDays: $('stat-days'),
+  statDaysNum: $('stat-days-num'),
+  statDaysLabel: $('stat-days-label'),
   form: $('zip-form'),
   zip: $('lookup-zip'),
   status: $('zip-status'),
@@ -196,6 +202,7 @@ function showFor(districts, { scroll = false } = {}) {
     renderCalls(districts);
     els.calls.hidden = false;
     els.elsewhere.hidden = true;
+    els.alertCta.href = '#calls';
     if (scroll) {
       els.calls.scrollIntoView({ block: 'start' });
       els.calls.focus({ preventScroll: true });
@@ -205,6 +212,7 @@ function showFor(districts, { scroll = false } = {}) {
     renderElsewhere(states);
     els.calls.hidden = true;
     els.elsewhere.hidden = false;
+    els.alertCta.href = '#elsewhere';
     if (scroll) {
       els.elsewhere.scrollIntoView({ block: 'start' });
       els.elsewhere.focus({ preventScroll: true });
@@ -223,11 +231,11 @@ const BADGES = {
 function renderCalls(districts) {
   const names = state.calls.map((c) => c.target.callName);
   const crossState = statesOf(districts).length > 1;
-  els.callsTitle.textContent = state.calls.length === 1 ? `Call ${names[0]} Today` : `Make Your ${state.calls.length} Calls Today`;
+  els.callsTitle.textContent = state.calls.length === 1 ? `Call ${names[0]} Now` : `Make Your ${state.calls.length} Calls Now`;
   els.callsSub.textContent =
     (state.calls.length === 1
-      ? `Ask ${names[0]} to include the ASAP Act in the year-end package. The call takes about 2 minutes.`
-      : `Ask ${joinNames(names)} to include the ASAP Act in the year-end package. Each call takes about 2 minutes.`) +
+      ? `Congress is deciding the year-end package right now. Ask ${names[0]} to include the ASAP Act. The call takes about 2 minutes.`
+      : `Congress is deciding the year-end package right now. Ask ${joinNames(names)} to include the ASAP Act. Each call takes about 2 minutes.`) +
     (crossState ? ' Your ZIP code crosses a state line, so call the leaders from the state you live in.' : '');
 
   els.cards.replaceChildren(...state.calls.map(({ target, relation }) => renderCard(target, relation)));
@@ -241,12 +249,13 @@ function renderCard(target, relation) {
   const phone = formatPhone(target.phone);
 
   const card = el('article', { class: 'alz-card call-card', 'data-member': target.id, 'aria-labelledby': `name-${target.id}` },
+    el('p', { class: 'call-card__flag' }, el('span', { class: 'call-card__flag-dot', 'aria-hidden': 'true' }), 'Urgent: call today'),
     el('div', { class: 'call-card__badges' }, el('span', { class: badge.cls, text: badge.text })),
     el('h3', { class: 'call-card__name', id: `name-${target.id}`, text: target.name }),
     el('p', { class: 'call-card__role', text: target.role }),
     el('p', { class: 'call-card__where', text: where }),
     el('a', {
-      class: 'alz-btn alz-btn--primary alz-btn--lg alz-btn--block call-card__phone',
+      class: 'alz-btn alz-btn--donate alz-btn--lg alz-btn--block call-card__phone',
       href: telLink(target.phone),
       'aria-label': `Call ${target.callName}'s office at ${phone}`,
     }, icon(ICON_PHONE), el('span', { text: phone })),
@@ -291,7 +300,9 @@ function refreshScripts() {
 }
 
 function renderReport(container, target, justCounted = false) {
-  if (alreadyReported(target.id)) {
+  const done = alreadyReported(target.id);
+  container.closest('.call-card')?.classList.toggle('is-done', done);
+  if (done) {
     const message = justCounted
       ? `Thank you! Your call to ${target.callName} is counted.`
       : `Your call to ${target.callName} is counted for today. Thank you!`;
@@ -325,7 +336,7 @@ function renderReport(container, target, justCounted = false) {
 
 function renderElsewhere(states) {
   const where = listStates(states);
-  els.elsewhereTitle.textContent = 'You Can Still Make a Call Today';
+  els.elsewhereTitle.textContent = 'Time Is Short. You Can Still Call Today.';
   els.elsewhereText.textContent =
     `These calls go to leaders from ${listStates(targetStates(state.targets))}, and your ZIP code is in ${where}. ` +
     'You can still call your own Members of Congress and ask them to include the ASAP Act in the year-end package. It takes about 2 minutes!';
@@ -397,6 +408,16 @@ async function refreshScoreboard() {
 
 // --------------------------------------------------------------------- start
 
+function fillCountdown() {
+  const left = countdown(easternDay(), CONFIG.congressEnds);
+  if (!left) return;
+  els.alertDays.textContent = left.line;
+  els.alertDays.hidden = false;
+  els.statDaysNum.textContent = left.num;
+  els.statDaysLabel.textContent = left.label;
+  els.statDays.hidden = false;
+}
+
 function fillStatePicker() {
   const codes = Object.keys(STATE_NAMES).sort((a, b) => stateName(a).replace(/^the /, '').localeCompare(stateName(b).replace(/^the /, '')));
   els.statePick.replaceChildren(
@@ -453,6 +474,7 @@ function wire() {
 }
 
 async function start() {
+  fillCountdown();
   fillStatePicker();
   wire();
   els.switchboard.textContent = formatPhone(CONFIG.switchboard);

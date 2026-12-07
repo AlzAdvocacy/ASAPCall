@@ -66,6 +66,22 @@ page follows.
 Links that fill in the ZIP code: `https://your-site/?zip=40202`. The last ZIP
 code entered is also remembered in that browser.
 
+## The Urgent Look
+
+The page is styled as an action alert. A gold bar stays pinned to the top of the
+screen with a **Call Now** button that jumps to the ZIP code box, or to the
+advocate's call cards once they have looked up their ZIP code. Each call card
+carries an "Urgent: call today" flag and a pulsing gold phone button. Once a call
+is reported, that card turns teal and stops pulsing. Visitors whose device asks
+for reduced motion see no pulsing at all.
+
+The bar and the hero count down the days left in this Congress, in Eastern time.
+The end date is `congressEnds` in `js/config.js`, set to January 3, 2027. The
+year-end package will likely be settled before that date, so the number shows
+the most time there could be, not a deadline for the package. Set
+`congressEnds` to `''` to hide the countdown. It hides itself once the date has
+passed.
+
 ## The Script
 
 The words live in `js/config.js` under `script`. The current version:
@@ -192,8 +208,9 @@ map each ZIP code to its congressional districts, built from
 npm test
 ```
 
-Checks the lookup rules for every kind of ZIP code, the script wording, the data
-files, the tally server, and that the page has no "Rep." or em dashes.
+Checks the lookup rules for every kind of ZIP code, the script wording, the
+countdown, the data files, the tally server, and that the page has no "Rep." or
+em dashes.
 
 ```bash
 npm run test:e2e
@@ -215,6 +232,7 @@ js/app.js                       page behavior, including the scoreboard
 js/counter.js                   talks to the tally
 js/lib/lookup.js                ZIP code to leaders
 js/lib/script.js                fills in the script
+js/lib/urgency.js               the countdown to the end of this Congress
 data/targets.json               the 11 leaders, their roles and phone numbers
 data/zips/                      ZIP code to district
 assets/                         logos, pattern, favicon

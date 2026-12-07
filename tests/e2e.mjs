@@ -62,6 +62,12 @@ try {
   await page.waitForSelector('#hero-states strong');
   await shot(page, 'desktop-start');
 
+  await step('the alert bar and hero count down to the end of this Congress', async () => {
+    assert.match(await page.textContent('#alert-days'), /^\d+ days? left in this Congress\.$|^Today is the last day/);
+    assert.equal(await page.isVisible('#stat-days'), true);
+    assert.equal(await page.getAttribute('#alert-cta', 'href'), '#lookup-zip');
+  });
+
   await step('the page names the 9 states', async () => {
     assert.match(await page.textContent('#hero-states'), /Idaho, Kentucky, Louisiana, Massachusetts, Missouri, New Jersey, New York, Oregon, and South Dakota/);
   });
@@ -74,7 +80,7 @@ try {
     assert.match(await page.textContent('.call-card .alz-badge'), /Your Member of Congress/);
     assert.equal(await page.getAttribute('.call-card__phone', 'href'), 'tel:+12022253501');
     assert.match(await page.textContent('.call-card__phone'), /\(202\) 225-3501/);
-    assert.match(await page.textContent('#calls-title'), /Call Chair Guthrie Today/);
+    assert.match(await page.textContent('#calls-title'), /Call Chair Guthrie Now/);
   });
 
   await step('the script fills in as the caller types', async () => {
@@ -98,6 +104,8 @@ try {
     await page.click('.call-card__report button');
     await page.waitForSelector('.call-card__done');
     assert.match(await page.textContent('.call-card__done'), /Thank you! Your call to Chair Guthrie is counted\./);
+    assert.match(await page.getAttribute('.call-card', 'class'), /is-done/);
+    assert.equal(await page.getAttribute('#alert-cta', 'href'), '#calls');
     const tally = await (await fetch(`${BASE}/api/calls`)).json();
     assert.equal(tally.counts.G000558, 1);
     assert.equal(tally.total, 1);
@@ -155,7 +163,7 @@ try {
     assert.match(scripts[0], /constituent from \[Your town\], New York/);
     assert.match(scripts[0], /S\. 3267/);
     assert.match(scripts[1], /I live in \[Your town\], New York/);
-    assert.match(await page.textContent('#calls-title'), /Make Your 2 Calls Today/);
+    assert.match(await page.textContent('#calls-title'), /Make Your 2 Calls Now/);
   });
 
   await step('a ZIP code outside the 9 states points to the regular call page', async () => {

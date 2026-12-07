@@ -13,6 +13,7 @@ import {
 } from '../js/lib/lookup.js';
 import { buildScript, scriptText, fillLine } from '../js/lib/script.js';
 import { CONFIG } from '../js/config.js';
+import { daysBetween, countdown } from '../js/lib/urgency.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
@@ -185,4 +186,16 @@ test('the copied script leaves out an empty story line', () => {
 
 test('fillLine leaves unknown slots as written', () => {
   assert.deepEqual(fillLine('a {x} b', () => null).map((p) => p.text).join(''), 'a {x} b');
+});
+
+// ------------------------------------------------------------ countdown
+
+test('the countdown counts whole days to the end of this Congress', () => {
+  assert.equal(CONFIG.congressEnds, '2027-01-03');
+  assert.equal(daysBetween('2026-12-07', '2027-01-03'), 27);
+  assert.deepEqual(countdown('2026-12-07', '2027-01-03'), { num: '27', label: 'days left in this Congress', line: '27 days left in this Congress.' });
+  assert.equal(countdown('2027-01-02', '2027-01-03').line, '1 day left in this Congress.');
+  assert.equal(countdown('2027-01-03', '2027-01-03').line, 'Today is the last day of this Congress.');
+  assert.equal(countdown('2027-01-04', '2027-01-03'), null);
+  assert.equal(countdown('2026-12-07', ''), null);
 });

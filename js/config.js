@@ -27,6 +27,12 @@ export const CONFIG = {
   // How often the open scoreboard fetches fresh numbers (milliseconds).
   scoreboardRefresh: 15000,
 
+  // ---------------------------------------------------------- the countdown
+  // The page counts down the days to the end of this Congress, in the alert bar
+  // at the top and in the hero. The 119th Congress ends January 3, 2027. Set to
+  // '' to hide the countdown. It hides itself once the day has passed.
+  congressEnds: '2027-01-03',
+
   // ------------------------------------------------------------- links
   // Where advocates outside the target states are sent to call their own members.
   callAsapUrl: 'https://alz-action.quorum.us/CallASAP/',

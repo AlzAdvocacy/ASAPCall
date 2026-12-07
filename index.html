@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Call for the ASAP Act</title>
-  <meta name="description" content="Congress is deciding what goes into its year-end package now. Enter your ZIP code to get the number and a short script for the leaders from your state.">
+  <title>Urgent: Call for the ASAP Act Today</title>
+  <meta name="description" content="Urgent: Congress is deciding what goes into its year-end package right now. Enter your ZIP code to get the number and a short script for the leaders from your state.">
   <link rel="icon" href="assets/icons/favicon.png">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/aim-tokens.css">
@@ -13,6 +13,18 @@
 </head>
 <body>
   <a class="skip-link" href="#lookup-zip">Skip to the ZIP code box</a>
+
+  <div class="alert-bar" role="region" aria-label="Urgent action alert">
+    <div class="container alert-bar__inner">
+      <p class="alert-bar__text">
+        <span class="alert-bar__pulse" aria-hidden="true"></span>
+        <strong>Urgent:</strong>
+        <span>Congress is deciding the year-end package right now.</span>
+        <span class="alert-bar__days" id="alert-days" hidden></span>
+      </p>
+      <a class="alert-bar__cta" id="alert-cta" href="#lookup-zip">Call Now</a>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container site-header__inner">
@@ -25,18 +37,23 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="alz-eyebrow hero__eyebrow"><span class="hero__dot" aria-hidden="true"></span>Act now: the year-end package is being written</p>
-          <h1 id="hero-title" class="alz-display hero__title">Make a 2-Minute Call for the ASAP Act</h1>
-          <p class="hero__lead">Congress is deciding what goes into its year-end package right now, and the leaders who help decide need to hear from folks back home. Enter your ZIP code to get their number and a short script.</p>
+          <p class="alz-eyebrow hero__eyebrow"><span class="hero__dot" aria-hidden="true"></span>Urgent action alert</p>
+          <h1 id="hero-title" class="alz-display hero__title">Time Is Short. <span class="hero__title-hot">Call for the ASAP Act Today.</span></h1>
+          <p class="hero__lead">Congress is deciding what goes into its year-end package right now, and there are only a few weeks left in the year. Once that package is set, our best shot at passing the ASAP Act this year is gone.</p>
+          <ul class="hero__stats" aria-label="At a glance">
+            <li class="hero__stat" id="stat-days" hidden><span class="hero__stat-num" id="stat-days-num"></span><span class="hero__stat-label" id="stat-days-label"></span></li>
+            <li class="hero__stat"><span class="hero__stat-num">2 min</span><span class="hero__stat-label">to make your call</span></li>
+          </ul>
           <p class="hero__states" id="hero-states"></p>
         </div>
         <div class="hero__lookup alz-card">
           <form class="zip" id="zip-form" novalidate>
+            <p class="zip__flag"><span class="zip__flag-dot" aria-hidden="true"></span>Call today</p>
             <label class="zip__title" for="lookup-zip">Enter your ZIP code</label>
             <p class="zip__intro alz-hint" id="zip-hint">We match it to your state on this device. It's never sent anywhere.</p>
             <div class="zip__row">
               <input class="alz-input zip__input" id="lookup-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="5 digits" aria-describedby="zip-hint zip-status">
-              <button class="alz-btn alz-btn--primary alz-btn--md" type="submit">Find My Call</button>
+              <button class="alz-btn alz-btn--donate alz-btn--md" type="submit">Find My Call</button>
             </div>
             <p class="zip__status" id="zip-status" role="status" aria-live="polite"></p>
           </form>
@@ -80,13 +97,13 @@
       <div class="alz-card elsewhere__card">
         <h2 class="elsewhere__title" id="elsewhere-title"></h2>
         <p id="elsewhere-text"></p>
-        <a class="alz-btn alz-btn--primary alz-btn--lg" id="elsewhere-link" href="#">Call My Members of Congress</a>
+        <a class="alz-btn alz-btn--donate alz-btn--lg" id="elsewhere-link" href="#">Call My Members of Congress Now</a>
       </div>
     </section>
 
     <section class="howto" aria-labelledby="howto-title">
       <div class="container howto__inner">
-        <h2 class="howto__title" id="howto-title">How to Make Your Call</h2>
+        <h2 class="howto__title" id="howto-title">Make Your Call in 2 Minutes</h2>
         <ol class="howto__steps">
           <li><span class="howto__num" aria-hidden="true">1</span><span><strong>Step 1:</strong> Enter your ZIP code to get the number and your script.</span></li>
           <li><span class="howto__num" aria-hidden="true">2</span><span><strong>Step 2:</strong> Tap the number to call. Most offices are open 9 a.m. to 5 p.m. Eastern, Monday through Friday.</span></li>
