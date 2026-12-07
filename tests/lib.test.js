@@ -58,8 +58,8 @@ test('no Rep. and no em dashes anywhere advocates read', () => {
   const app = readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const config = readFileSync(path.join(ROOT, 'js/config.js'), 'utf8');
   for (const [name, body] of [['index.html', page], ['app.js', app], ['config.js', config], ['targets.json', JSON.stringify(targets)]]) {
-    assert.ok(!body.includes('—'), `${name} has an em dash`);
-    assert.ok(!body.includes('–'), `${name} has an en dash`);
+    assert.ok(!body.includes('\u2014'), `${name} has an em dash`);
+    assert.ok(!body.includes('\u2013'), `${name} has an en dash`);
     assert.ok(!/\bRep\./.test(body), `${name} says Rep.`);
   }
 });
