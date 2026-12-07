@@ -1,0 +1,15 @@
+{
+  "name": "asap-call-tool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gives advocates in 9 states the Washington, D.C. number and a short script for the congressional leaders from their state, and counts reported calls.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node tests/e2e.mjs"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "_how_to_edit": [
+    "The leaders advocates are asked to call. An advocate whose ZIP code is in one of these states sees every leader from that state.",
+    "id: the member's Bioguide ID. Calls are counted under it, so do not change it once the tool is live. The counter only accepts ids on this list.",
+    "callName: how the script addresses the leader, as in 'I'm calling to ask Chair Guthrie to include...'.",
+    "role: shown on the call card under the leader's name.",
+    "phone and office: the Washington, D.C. office. The page builds the tap-to-call link from phone.",
+    "district: House members only. An advocate whose ZIP code sits wholly inside this district is told this leader is their Member of Congress, and their script opens as a constituent.",
+    "asOf: the date the phone numbers and roles were last checked. Update it whenever you change them."
+  ],
+  "asOf": "2026-12-07",
+  "sources": [
+    "Phone numbers and office rooms: github.com/unitedstates/congress-legislators legislators-current.yaml, read December 7, 2026, and checked the same day against each office's listing on house.gov, senate.gov and clerk.house.gov as returned by web search."
+  ],
+  "targets": [
+    {
+      "id": "G000558",
+      "name": "Brett Guthrie",
+      "chamber": "house",
+      "state": "KY",
+      "district": "2",
+      "party": "R",
+      "role": "Chair, House Energy and Commerce Committee",
+      "callName": "Chair Guthrie",
+      "phone": "202-225-3501",
+      "office": "2161 Rayburn House Office Building"
+    },
+    {
+      "id": "P000034",
+      "name": "Frank Pallone Jr.",
+      "chamber": "house",
+      "state": "NJ",
+      "district": "6",
+      "party": "D",
+      "role": "Ranking Member, House Energy and Commerce Committee",
+      "callName": "Ranking Member Pallone",
+      "phone": "202-225-4671",
+      "office": "2107 Rayburn House Office Building"
+    },
+    {
+      "id": "S001195",
+      "name": "Jason Smith",
+      "chamber": "house",
+      "state": "MO",
+      "district": "8",
+      "party": "R",
+      "role": "Chair, House Ways and Means Committee",
+      "callName": "Chair Smith",
+      "phone": "202-225-4404",
+      "office": "1011 Longworth House Office Building"
+    },
+    {
+      "id": "N000015",
+      "name": "Richard Neal",
+      "chamber": "house",
+      "state": "MA",
+      "district": "1",
+      "party": "D",
+      "role": "Ranking Member, House Ways and Means Committee",
+      "callName": "Ranking Member Neal",
+      "phone": "202-225-5601",
+      "office": "372 Cannon House Office Building"
+    },
+    {
+      "id": "C000880",
+      "name": "Mike Crapo",
+      "chamber": "senate",
+      "state": "ID",
+      "party": "R",
+      "role": "Chair, Senate Finance Committee",
+      "callName": "Chair Crapo",
+      "phone": "202-224-6142",
+      "office": "239 Dirksen Senate Office Building"
+    },
+    {
+      "id": "W000779",
+      "name": "Ron Wyden",
+      "chamber": "senate",
+      "state": "OR",
+      "party": "D",
+      "role": "Ranking Member, Senate Finance Committee",
+      "callName": "Ranking Member Wyden",
+      "phone": "202-224-5244",
+      "office": "221 Dirksen Senate Office Building"
+    },
+    {
+      "id": "J000299",
+      "name": "Mike Johnson",
+      "chamber": "house",
+      "state": "LA",
+      "district": "4",
+      "party": "R",
+      "role": "Speaker of the House",
+      "callName": "Speaker Johnson",
+      "phone": "202-225-2777",
+      "office": "521 Cannon House Office Building"
+    },
+    {
+      "id": "J000294",
+      "name": "Hakeem Jeffries",
+      "chamber": "house",
+      "state": "NY",
+      "district": "8",
+      "party": "D",
+      "role": "House Democratic Leader",
+      "callName": "Leader Jeffries",
+      "phone": "202-225-5936",
+      "office": "2267 Rayburn House Office Building"
+    },
+    {
+      "id": "S000148",
+      "name": "Chuck Schumer",
+      "chamber": "senate",
+      "state": "NY",
+      "party": "D",
+      "role": "Senate Democratic Leader",
+      "callName": "Leader Schumer",
+      "phone": "202-224-6542",
+      "office": "322 Hart Senate Office Building"
+    },
+    {
+      "id": "T000250",
+      "name": "John Thune",
+      "chamber": "senate",
+      "state": "SD",
+      "party": "R",
+      "role": "Senate Majority Leader",
+      "callName": "Leader Thune",
+      "phone": "202-224-2321",
+      "office": "511 Dirksen Senate Office Building"
+    },
+    {
+      "id": "C001101",
+      "name": "Katherine Clark",
+      "chamber": "house",
+      "state": "MA",
+      "district": "5",
+      "party": "D",
+      "role": "House Democratic Whip",
+      "callName": "Whip Clark",
+      "phone": "202-225-2836",
+      "office": "2368 Rayburn House Office Building"
+    }
+  ]
+}
