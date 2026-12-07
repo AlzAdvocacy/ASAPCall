@@ -40,8 +40,7 @@ export const CONFIG = {
   switchboard: '202-224-3121',
 
   // -------------------------------------------------------------- the script
-  // {name}, {place}, {callName}, {bill} and {story} are filled in on the page.
-  // {name} and {place} come from the boxes above the script. Left empty, they
+  // {callName} and {bill} are filled in on the page. {name}, {place} and {story}
   // show as highlighted brackets for the caller to say in their own words.
   // {bill} is the House or Senate bill number, depending on the office.
   bills: { house: 'H.R. 6130', senate: 'S. 3267' },
@@ -59,7 +58,7 @@ export const CONFIG = {
       '{story}',
       'Congress is deciding what goes into the year-end package now. Please include the ASAP Act. Thank you.',
     ],
-    // Shown in place of {name}, {place} and {story} until the caller fills them in.
+    // Shown in place of {name}, {place} and {story}.
     blanks: {
       name: '[Your name]',
       place: '[Your town], {state}',

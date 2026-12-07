@@ -160,15 +160,9 @@ body { font-size: 1.0625rem; margin: 0; background: var(--surface-page); color: 
 .calls__title { font-size: 2rem; color: var(--alz-purple); margin: 0 0 var(--space-2); line-height: 1.15; }
 .calls__sub { margin: 0; }
 
-.caller { padding: var(--space-5); margin-bottom: var(--space-5); background: var(--surface-tint); border-color: var(--alz-purple-10); box-shadow: none; }
-.caller__title { margin: 0 0 var(--space-1); font-size: 1.125rem; color: var(--text-strong); }
-.caller__hint { margin: 0 0 var(--space-4); font-size: 0.9375rem; }
-.caller__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.caller__story { grid-column: 1 / -1; }
-
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-5); }
 /* One leader to call: keep the card and the script at a comfortable reading width. */
-.calls:has(.cards > :only-child) .caller, .cards:has(> :only-child) { max-width: 760px; }
+.cards:has(> :only-child) { max-width: 760px; }
 
 .call-card { display: flex; flex-direction: column; padding: var(--space-5); border-top: 8px solid var(--alz-gold); }
 .call-card__flag {
@@ -314,7 +308,6 @@ body { font-size: 1.0625rem; margin: 0; background: var(--surface-page); color: 
   .hero__lookup { padding: var(--space-4); }
   .zip__row { flex-wrap: wrap; }
   .zip__input { max-width: none; flex: 1 1 8rem; }
-  .caller__fields { grid-template-columns: 1fr; }
   .call-card { padding: var(--space-4); }
   .call-card__phone { font-size: 1.3rem; }
   .script { padding: var(--space-3) var(--space-4); }

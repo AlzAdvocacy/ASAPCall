@@ -28,7 +28,6 @@ const els = {
   calls: $('calls'),
   callsTitle: $('calls-title'),
   callsSub: $('calls-sub'),
-  callerForm: $('caller-form'),
   cards: $('cards'),
   elsewhere: $('elsewhere'),
   elsewhereTitle: $('elsewhere-title'),
@@ -49,7 +48,6 @@ const els = {
 const state = {
   targets: [],
   calls: [], // [{ target, relation }]
-  caller: { name: '', town: '', story: '' },
   shards: new Map(),
   lookupId: 0,
 };
@@ -268,7 +266,7 @@ function renderCard(target, relation) {
       type: 'button',
       class: 'alz-btn alz-btn--ghost alz-btn--sm script__copy',
       onclick: async () => {
-        const text = scriptText(buildScript(target, relation, state.caller, CONFIG), CONFIG.script.blanks);
+        const text = scriptText(buildScript(target, relation, {}, CONFIG), CONFIG.script.blanks);
         toast((await copyText(text)) ? 'Script copied' : 'Select the script and copy it by hand');
       },
     }, icon(ICON_COPY, 18), 'Copy Script'),
@@ -280,7 +278,7 @@ function renderCard(target, relation) {
 }
 
 function fillScript(container, target, relation) {
-  const paragraphs = buildScript(target, relation, state.caller, CONFIG);
+  const paragraphs = buildScript(target, relation, {}, CONFIG);
   container.replaceChildren(
     ...paragraphs.map((pieces) =>
       el('p', {}, pieces.map((piece) => {
@@ -290,13 +288,6 @@ function fillScript(container, target, relation) {
       })),
     ),
   );
-}
-
-function refreshScripts() {
-  for (const { target, relation } of state.calls) {
-    const box = els.cards.querySelector(`[data-script="${target.id}"]`);
-    if (box) fillScript(box, target, relation);
-  }
 }
 
 function renderReport(container, target, justCounted = false) {
@@ -453,15 +444,6 @@ function wire() {
     state.lookupId++;
     showFor([{ state: code, district: '' }], { scroll: true });
   });
-
-  els.callerForm.addEventListener('input', (event) => {
-    const { name, value } = event.target;
-    if (name in state.caller) {
-      state.caller[name] = value;
-      refreshScripts();
-    }
-  });
-  els.callerForm.addEventListener('submit', (event) => event.preventDefault());
 
   els.logo.addEventListener('click', onLogoTap);
   els.logo.addEventListener('dragstart', (event) => event.preventDefault());

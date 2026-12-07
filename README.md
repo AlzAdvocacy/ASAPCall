@@ -55,9 +55,9 @@ page follows.
    card says "Leader from your state" (or "Your ZIP code is partly in this
    district" for a split ZIP code) and the script opens "I live in [town],
    [state]." The advocate's own member is listed first.
-3. **Optional boxes for name, town and 1 sentence about why it matters** fill
-   the script as they type. Left empty, those spots show as highlighted
-   brackets. Nothing typed there is saved or sent.
+3. **The script has highlighted brackets** for the advocate's name, their town
+   and an optional sentence about why it matters, which they say in their own
+   words. The leader's title and the bill number are already filled in.
 4. **A ZIP code outside the 9 states** gets a short note and a button to the
    regular CallASAP page in Quorum, so they can call their own members.
 5. **A ZIP code that is not on file** (some PO box ZIP codes) offers a state
@@ -231,7 +231,7 @@ js/config.js                    settings and the script wording
 js/app.js                       page behavior, including the scoreboard
 js/counter.js                   talks to the tally
 js/lib/lookup.js                ZIP code to leaders
-js/lib/script.js                fills in the script
+js/lib/script.js                builds the script
 js/lib/urgency.js               the countdown to the end of this Congress
 data/targets.json               the 11 leaders, their roles and phone numbers
 data/zips/                      ZIP code to district

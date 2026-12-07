@@ -83,19 +83,18 @@ try {
     assert.match(await page.textContent('#calls-title'), /Call Chair Guthrie Now/);
   });
 
-  await step('the script fills in as the caller types', async () => {
-    assert.match(await page.textContent('.script__body'), /\[Your name\]/);
-    await page.fill('#caller-name', 'Pat Lee');
-    await page.fill('#caller-town', 'Bowling Green');
+  await step('the script shows bracketed blanks, with no boxes to fill in', async () => {
+    assert.equal(await page.locator('#calls input, #calls textarea').count(), 0);
     const script = await page.textContent('.script__body');
-    assert.match(script, /Hi, my name is Pat Lee, and I'm a constituent from Bowling Green, Kentucky\./);
+    assert.match(script, /Hi, my name is \[Your name\], and I'm a constituent from \[Your town\], Kentucky\./);
     assert.match(script, /ask Chair Guthrie to include .*H\.R\. 6130, in the year-end package/);
+    assert.match(script, /\[Optional: share in 1 sentence why this matters to you\.\]/);
   });
 
   await step('copy script puts the script on the clipboard', async () => {
     await page.click('.script__copy');
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    assert.match(copied, /^Hi, my name is Pat Lee/);
+    assert.match(copied, /^Hi, my name is \[Your name\], and I'm a constituent from \[Your town\], Kentucky\./);
     assert.ok(!copied.includes('Optional'));
   });
   await shot(page, 'desktop-kentucky', { fullPage: true });
