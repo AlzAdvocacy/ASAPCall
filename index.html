@@ -20,7 +20,7 @@
         <span class="alert-bar__pulse" aria-hidden="true"></span>
         <strong>Urgent:</strong>
         <span>Congress is deciding the year-end package right now.</span>
-        <span class="alert-bar__days" id="alert-days" hidden></span>
+        <span class="alert-bar__days" id="alert-days" hidden><span class="alert-bar__clock" id="alert-clock" aria-hidden="true"></span><span id="alert-what" aria-hidden="true"></span><span class="visually-hidden" id="alert-spoken"></span></span>
       </p>
       <a class="alert-bar__cta" id="alert-cta" href="#lookup-zip">Call Now</a>
     </div>
@@ -41,7 +41,15 @@
           <h1 id="hero-title" class="alz-display hero__title">Time Is Short. <span class="hero__title-hot">Call for the ASAP Act Today.</span></h1>
           <p class="hero__lead">Congress is deciding what goes into its year-end package right now, and there are only a few weeks left in the year. Once that package is set, our best shot at passing the ASAP Act this year is gone.</p>
           <ul class="hero__stats" aria-label="At a glance">
-            <li class="hero__stat" id="stat-days" hidden><span class="hero__stat-num" id="stat-days-num"></span><span class="hero__stat-label" id="stat-days-label"></span></li>
+            <li class="hero__stat hero__stat--clock" id="stat-days" hidden>
+              <span class="clock" id="clock" role="timer">
+                <span class="clock__unit" aria-hidden="true"><span class="clock__num" id="clock-days">0</span><span class="clock__label">Days</span></span>
+                <span class="clock__unit" aria-hidden="true"><span class="clock__num" id="clock-hours">00</span><span class="clock__label">Hours</span></span>
+                <span class="clock__unit" aria-hidden="true"><span class="clock__num" id="clock-minutes">00</span><span class="clock__label">Minutes</span></span>
+                <span class="clock__unit" aria-hidden="true"><span class="clock__num" id="clock-seconds">00</span><span class="clock__label">Seconds</span></span>
+              </span>
+              <span class="hero__stat-label" id="stat-days-label"></span>
+            </li>
             <li class="hero__stat"><span class="hero__stat-num">2 min</span><span class="hero__stat-label">to make your call</span></li>
           </ul>
           <p class="hero__states" id="hero-states"></p>

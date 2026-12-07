@@ -28,11 +28,11 @@ export const CONFIG = {
   scoreboardRefresh: 15000,
 
   // ---------------------------------------------------------- the countdown
-  // The page counts down the days to this date, in the alert bar at the top and
-  // in the hero: "4 days until the December 11 funding deadline." December 11 is
-  // the date by which Congress must pass a funding bill. If Congress moves the
-  // deadline, change the date here. Set to '' to hide the countdown. It hides
-  // itself once the day has passed.
+  // The page counts down to the end of this day (midnight Eastern time), in the
+  // alert bar at the top and in the hero: "4d 07h 12m 30s left before the
+  // December 11 funding deadline." December 11 is the date by which Congress must
+  // pass a funding bill. If Congress moves the deadline, change the date here.
+  // Set to '' to hide the countdown. It hides itself once the day has ended.
   countdownTo: '2026-12-11',
   // What the date is. {date} is filled in from countdownTo, as "December 11".
   countdownName: 'the {date} funding deadline',

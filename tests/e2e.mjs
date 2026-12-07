@@ -62,9 +62,15 @@ try {
   await page.waitForSelector('#hero-states strong');
   await shot(page, 'desktop-start');
 
-  await step('the alert bar and hero count down to the December 11 funding deadline', async () => {
-    assert.match(await page.textContent('#alert-days'), /^\d+ days? until the December 11 funding deadline\.$|^Today is the December 11 funding deadline\.$/);
+  await step('the alert bar and hero clock count down to the end of December 11', async () => {
+    assert.match(await page.textContent('#alert-clock'), /^(\d+d )?\d{2}h \d{2}m \d{2}s$/);
+    assert.equal(await page.textContent('#alert-what'), ' left before the December 11 funding deadline.');
+    assert.match(await page.textContent('#alert-spoken'), /left before the December 11 funding deadline\.$/);
     assert.equal(await page.isVisible('#stat-days'), true);
+    assert.equal(await page.textContent('#stat-days-label'), 'left before the December 11 funding deadline');
+    assert.ok(await page.getAttribute('#clock', 'aria-label'));
+    const before = await page.textContent('#clock-seconds');
+    await page.waitForFunction((s) => document.getElementById('clock-seconds').textContent !== s, before, { timeout: 3000 });
     assert.equal(await page.getAttribute('#alert-cta', 'href'), '#lookup-zip');
   });
 
@@ -235,6 +241,22 @@ try {
   });
   await shot(o, 'desktop-scoreboard-local');
   await offline.close();
+
+  // ------------------------------------------ the last seconds of December 11
+  const late = await browser.newContext({ viewport: { width: 1200, height: 900 } });
+  const l = await late.newPage();
+  await l.clock.install({ time: new Date('2026-12-11T23:59:57-05:00') });
+  await l.goto(BASE);
+  await step('the clock runs out at midnight Eastern and the countdown hides', async () => {
+    await l.waitForSelector('#stat-days:not([hidden])');
+    assert.match(await l.textContent('#alert-clock'), /^00h 00m 0[1-3]s$/);
+    assert.equal(await l.textContent('#clock-days'), '0');
+    await l.clock.runFor(4000);
+    assert.equal(await l.isVisible('#stat-days'), false);
+    assert.equal(await l.isVisible('#alert-days'), false);
+    assert.equal(await l.isVisible('.alert-bar'), true);
+  });
+  await late.close();
 } finally {
   await browser.close();
   server.kill();

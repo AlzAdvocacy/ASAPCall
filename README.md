@@ -75,16 +75,18 @@ carries an "Urgent: call today" flag and a pulsing gold phone button. Once a cal
 is reported, that card turns teal and stops pulsing. Visitors whose device asks
 for reduced motion see no pulsing at all.
 
-The bar and the hero count down the days to December 11, in Eastern time: "4
-days until the December 11 funding deadline." December 11 is the date by which
+The bar and the hero show a clock that counts down to the end of December 11,
+midnight Eastern time, in days, hours, minutes and seconds: "4d 07h 12m 30s left
+before the December 11 funding deadline." December 11 is the date by which
 Congress must pass a funding bill (staff direction, December 7, 2026). It is the
 same date the social tools' posts point to, with a December calendar that has
-the 11th circled.
+the 11th circled. The clock runs on the visitor's device clock. Screen readers
+hear the time left to the minute rather than every second.
 
 The date is `countdownTo` in `js/config.js` and the wording is `countdownName`.
 If Congress moves the deadline, for example with a short-term extension, change
 the date and the page follows. Set `countdownTo` to `''` to hide the countdown.
-It hides itself once the date has passed.
+It hides itself once the day has ended.
 
 ## The Script
 

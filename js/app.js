@@ -6,7 +6,7 @@ import {
   stateName, stateTitle, formatPhone, telLink, districtName, STATE_NAMES,
 } from './lib/lookup.js';
 import { buildScript, scriptText } from './lib/script.js';
-import { countdown } from './lib/urgency.js';
+import { deadlineName, endOfDay, timeLeft, clockText, spokenTime, pad } from './lib/urgency.js';
 import { loadTally, reportCall, alreadyReported, counterMode, easternDay } from './counter.js';
 
 const ZIP_KEY = 'asapCall.zip';
@@ -17,9 +17,16 @@ const els = {
   heroStates: $('hero-states'),
   alertDays: $('alert-days'),
   alertCta: $('alert-cta'),
+  alertClock: $('alert-clock'),
+  alertWhat: $('alert-what'),
+  alertSpoken: $('alert-spoken'),
   statDays: $('stat-days'),
-  statDaysNum: $('stat-days-num'),
   statDaysLabel: $('stat-days-label'),
+  clock: $('clock'),
+  clockDays: $('clock-days'),
+  clockHours: $('clock-hours'),
+  clockMinutes: $('clock-minutes'),
+  clockSeconds: $('clock-seconds'),
   form: $('zip-form'),
   zip: $('lookup-zip'),
   status: $('zip-status'),
@@ -399,14 +406,43 @@ async function refreshScoreboard() {
 
 // --------------------------------------------------------------------- start
 
-function fillCountdown() {
-  const left = countdown(easternDay(), CONFIG.countdownTo, CONFIG.countdownName);
-  if (!left) return;
-  els.alertDays.textContent = left.line;
-  els.alertDays.hidden = false;
-  els.statDaysNum.textContent = left.num;
-  els.statDaysLabel.textContent = left.label;
-  els.statDays.hidden = false;
+// The clock in the alert bar and the hero ticks every second. Screen readers get
+// the time left to the minute instead, so they are not flooded with updates.
+let clockTimer;
+
+function startCountdown() {
+  if (!CONFIG.countdownTo) return;
+  const end = endOfDay(CONFIG.countdownTo);
+  const label = `left before ${deadlineName(CONFIG.countdownTo, CONFIG.countdownName)}`;
+  els.alertWhat.textContent = ` ${label}.`;
+  els.statDaysLabel.textContent = label;
+  let spoken = '';
+
+  const tick = () => {
+    const t = timeLeft(Date.now(), end);
+    if (!t) {
+      clearInterval(clockTimer);
+      els.alertDays.hidden = true;
+      els.statDays.hidden = true;
+      return;
+    }
+    els.alertClock.textContent = clockText(t);
+    els.clockDays.textContent = String(t.days);
+    els.clockHours.textContent = pad(t.hours);
+    els.clockMinutes.textContent = pad(t.minutes);
+    els.clockSeconds.textContent = pad(t.seconds);
+    const words = spokenTime(t);
+    if (words !== spoken) {
+      spoken = words;
+      els.clock.setAttribute('aria-label', words);
+      els.alertSpoken.textContent = `${words} ${label}.`;
+    }
+    els.alertDays.hidden = false;
+    els.statDays.hidden = false;
+  };
+
+  tick();
+  clockTimer = setInterval(tick, 250);
 }
 
 function fillStatePicker() {
@@ -456,7 +492,7 @@ function wire() {
 }
 
 async function start() {
-  fillCountdown();
+  startCountdown();
   fillStatePicker();
   wire();
   els.switchboard.textContent = formatPhone(CONFIG.switchboard);

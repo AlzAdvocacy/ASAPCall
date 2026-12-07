@@ -13,7 +13,7 @@ import {
 } from '../js/lib/lookup.js';
 import { buildScript, scriptText, fillLine } from '../js/lib/script.js';
 import { CONFIG } from '../js/config.js';
-import { daysBetween, dayName, countdown } from '../js/lib/urgency.js';
+import { dayName, deadlineName, endOfDay, timeLeft, clockText, spokenTime } from '../js/lib/urgency.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
@@ -190,24 +190,31 @@ test('fillLine leaves unknown slots as written', () => {
 
 // ------------------------------------------------------------ countdown
 
-test('the countdown counts whole days to the December 11 funding deadline', () => {
-  const { countdownTo: end, countdownName: name } = CONFIG;
-  assert.equal(end, '2026-12-11');
+test('the countdown runs to midnight Eastern at the end of December 11', () => {
+  assert.equal(CONFIG.countdownTo, '2026-12-11');
+  const end = endOfDay(CONFIG.countdownTo);
+  assert.equal(end, Date.parse('2026-12-12T00:00:00-05:00'));
+  assert.equal(endOfDay('2026-07-04'), Date.parse('2026-07-05T00:00:00-04:00')); // daylight time
   assert.equal(dayName('2026-12-11'), 'December 11');
-  assert.equal(daysBetween('2026-12-07', '2026-12-11'), 4);
-  assert.equal(daysBetween('2026-11-30', '2027-01-03'), 34);
-  assert.deepEqual(countdown('2026-12-07', end, name), {
-    num: '4',
-    label: 'days until the December 11 funding deadline',
-    line: '4 days until the December 11 funding deadline.',
-  });
-  assert.equal(countdown('2026-12-10', end, name).line, '1 day until the December 11 funding deadline.');
-  assert.deepEqual(countdown('2026-12-11', end, name), {
-    num: 'Today',
-    label: 'is the December 11 funding deadline',
-    line: 'Today is the December 11 funding deadline.',
-  });
-  assert.equal(countdown('2026-12-12', end, name), null);
-  assert.equal(countdown('2026-12-07', '', name), null);
-  assert.equal(countdown('2026-12-07', end).line, '4 days until December 11.');
+  assert.equal(deadlineName(CONFIG.countdownTo, CONFIG.countdownName), 'the December 11 funding deadline');
+});
+
+test('the clock shows days, hours, minutes and seconds, and stops at the end', () => {
+  const end = endOfDay('2026-12-11');
+  const at = (iso) => timeLeft(Date.parse(iso), end);
+
+  const monday = at('2026-12-07T16:47:30-05:00');
+  assert.deepEqual(monday, { days: 4, hours: 7, minutes: 12, seconds: 30 });
+  assert.equal(clockText(monday), '4d 07h 12m 30s');
+  assert.equal(spokenTime(monday), '4 days, 7 hours, and 12 minutes');
+
+  const lastDay = at('2026-12-11T09:00:00-05:00');
+  assert.equal(clockText(lastDay), '15h 00m 00s');
+  assert.equal(spokenTime(lastDay), '15 hours');
+
+  assert.equal(spokenTime(at('2026-12-10T23:00:00-05:00')), '1 day and 1 hour');
+  assert.equal(clockText(at('2026-12-11T23:59:58-05:00')), '00h 00m 02s');
+  assert.equal(spokenTime(at('2026-12-11T23:59:58-05:00')), 'less than a minute');
+  assert.equal(at('2026-12-12T00:00:00-05:00'), null);
+  assert.equal(at('2026-12-12T08:00:00-05:00'), null);
 });
